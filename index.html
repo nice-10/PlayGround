@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080d18">
+  <title>ORRERY — Solar system sandbox</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Orrery home"><span class="brand-mark">◉</span><span>ORRERY<span class="brand-sub">SOLAR SYSTEM LAB</span></span></a>
+      <div class="top-meta"><span class="live-dot"></span><span>SIMULATION LIVE</span><span class="meta-divider"></span><span id="dateLabel">JUL 20, 2026</span></div>
+      <div class="top-actions"><button class="icon-button" id="helpBtn" aria-label="Help">?</button><button class="settings-button" id="settingsBtn"><span>⚙</span> <span>SETTINGS</span></button></div>
+    </header>
+
+    <section class="workspace">
+      <aside class="left-rail">
+        <div class="rail-heading"><span class="eyebrow">THE NEIGHBORHOOD</span><button class="tiny-plus" id="addBody" title="Add a body">+</button></div>
+        <div class="system-list" id="systemList"></div>
+        <div class="rail-footer"><span class="status-orbit"></span><span id="bodyCount">8 BODIES</span><span class="small-separator">·</span><span>1 STAR</span></div>
+      </aside>
+
+      <section class="universe" id="universe">
+        <canvas id="space" aria-label="Interactive solar system simulation"></canvas>
+        <div class="canvas-vignette"></div>
+        <div class="scene-label"><span class="eyebrow">SOL SYSTEM</span><span class="scene-coordinates">HELIOCENTRIC VIEW <i>·</i> 1 AU = 92 PX</span></div>
+        <div class="view-switch" aria-label="Choose view"><button class="view-option active" data-view="3d">3D</button><button class="view-option" data-view="2d">2D</button></div>
+        <div class="zoom-tools"><button id="zoomIn" aria-label="Zoom in">+</button><span id="zoomLabel">1.0×</span><button id="zoomOut" aria-label="Zoom out">−</button><span class="tool-line"></span><button id="centerView" aria-label="Center view">⌖</button></div>
+        <div class="scene-hint" id="sceneHint"><span class="mouse-icon">⌖</span> DRAG TO ORBIT <span class="hint-divider">·</span> SCROLL TO ZOOM</div>
+        <div class="selection-card" id="selectionCard"></div>
+        <div class="timeline"><div class="timeline-top"><div><span class="eyebrow">TIME CONTROL</span><span class="time-readout" id="timeReadout">DAY 001 <i>·</i> 00:00:00</span></div><div class="timeline-actions"><button class="square-control" id="stepBack" title="Step backward">‹</button><button class="play-control" id="playPause" title="Pause">Ⅱ</button><button class="square-control" id="stepForward" title="Step forward">›</button></div><div class="speed-control"><span class="eyebrow">SPEED</span><select id="speedSelect" aria-label="Simulation speed"><option value="0.25">¼×</option><option value="1">1×</option><option value="10" selected>10×</option><option value="100">100×</option><option value="1000">1,000×</option></select></div></div><div class="timeline-track"><span class="timeline-progress" id="timelineProgress"></span><input id="timelineSlider" type="range" min="0" max="365" value="0" aria-label="Simulation day"><div class="track-ticks"><span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span><span>SEP</span><span>NOV</span><span>DEC</span></div></div></div>
+      </section>
+
+      <aside class="right-panel">
+        <div class="inspector-head"><span class="eyebrow">OBJECT INSPECTOR</span><button class="more-button" aria-label="More options">···</button></div>
+        <div id="inspectorContent"></div>
+      </aside>
+    </section>
+    <footer class="bottom-bar"><div class="foot-left"><span class="status-orbit"></span><span>GRAVITY SOLVER <b>ON</b></span><span class="small-separator">·</span><span id="qualityStatus">HIGH FIDELITY</span></div><div class="foot-center">A LITTLE UNIVERSE, IN YOUR HANDS <span>✳</span></div><div class="foot-right"><button id="resetBtn">↺ <span>RESET SYSTEM</span></button><span class="foot-divider"></span><span>v1.04.26</span></div></footer>
+  </main>
+  <div class="modal-backdrop" id="settingsModal" aria-hidden="true"><section class="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle"><header class="modal-header"><div><span class="eyebrow">SIMULATION CONFIGURATION</span><h2 id="settingsTitle">Make it your universe.</h2><p>Find your balance between physical accuracy and a beautiful view.</p></div><button class="close-button" id="closeSettings" aria-label="Close settings">×</button></header><div class="settings-body"><nav class="settings-tabs"><button class="tab active" data-tab="visual">✧ <span>Visuals</span></button><button class="tab" data-tab="physics">◉ <span>Physics</span></button><button class="tab" data-tab="world">✣ <span>World</span></button></nav><div class="tab-content" id="tabContent"></div></div><footer class="modal-footer"><div><span class="profile-count">1,000,000+</span><span> unique setting combinations</span></div><button class="apply-button" id="applySettings">APPLY CHANGES <span>→</span></button></footer></section></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
